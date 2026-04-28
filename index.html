@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Kart | Geleceğin Standartı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #111111;
+            --text-main: #ffffff;
+            --text-dim: #a1a1a6;
+            --accent-blue: #0071e3;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- SENİN SEVDİĞİN GİRİŞ ANİMASYONU --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+
+        /* --- KAYDIRINCA BELİRME EFEKTİ (YENİ) --- */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #1d1d1f 0%, #000000 100%);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            background: linear-gradient(180deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .section {
+            padding: 120px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass);
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .premium-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .premium-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .premium-card p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .big-statement {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 100px 0;
+            color: var(--text-main);
+        }
+
+        .highlight {
+            color: var(--accent-blue);
+        }
+
+        footer {
+            padding: 60px 10%;
+            border-top: 1px solid var(--glass);
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero fade-in">
+        <h1>Smart Kart.</h1>
+        <p class="fade-in delay-1">Sadece bir kart değil, profesyonel kimliğinizin en zarif hali.</p>
+    </section>
+
+    <div class="section scroll-fade">
+        <div class="big-statement">
+            Tek bir dokunuşla <br>
+            <span class="highlight">sınırsız bağlantı kurun.</span>
+        </div>
+
+        <div class="grid">
+            <div class="premium-card">
+                <h3>Sadelik</h3>
+                <p>Karmaşık cüzdanlara ve kağıt yığınlarına veda edin. Tüm dijital varlığınız tek bir şık yüzeyde toplandı.</p>
+            </div>
+            <div class="premium-card">
+                <h3>Hız</h3>
+                <p>NFC teknolojisi ile saniyeler içinde etkileşim kurun. Beklemek yok, sadece bağlantı var.</p>
+            </div>
+            <div class="premium-card">
+                <h3>Kontrol</h3>
+                <p>Bulut tabanlı yönetim paneli ile bilgilerinizi dilediğiniz an, dünyanın her yerinden güncelleyin.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section scroll-fade" style="background: var(--card-bg); max-width: 100%; border-radius: 50px 50px 0 0;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2>Geleceği Koruyoruz</h2>
+            <p style="color: var(--text-dim); font-size: 1.2rem; max-width: 800px;">
+                Dijital dönüşüm sadece hız demek değildir; aynı zamanda sorumluluktur. 
+                Smart Kart kullanarak her yıl binlerce ağacın kesilmesini önleyen bir topluluğun parçası olursunuz. 
+                Sürdürülebilir teknoloji, profesyonel dünyayla buluşuyor.
+            </p>
+        </div>
+    </section>
+
+    <footer class="scroll-fade">
+        <p>&copy; 2026 Smart Kart. Tasarım ve Teknoloji Bir Arada.</p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.scroll-fade').forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+</html>
